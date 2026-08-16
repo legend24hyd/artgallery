@@ -1,0 +1,17 @@
+---
+description: Architecture and data rules for the art gallery
+globs: **/*.{ts,tsx,sql}
+---
+
+# Art gallery architecture
+
+- Use TypeScript strictly. Prefer server components; add `"use client"` only for interactivity.
+- Catalog data (paintings, categories, enquiries, orders, settings) must come from the database, never from hardcoded arrays in React components.
+- Validate all mutations with Zod on the server.
+- Never trust client-provided prices, availability, or inventory. Authoritative values come from the database during checkout.
+- Keep secrets (`SUPABASE_SERVICE_ROLE_KEY`) in server-only modules. Do not import admin/service-role clients into client components.
+- Admin mutations require a verified `profiles.role = 'admin'` check on the server plus RLS.
+- Handle errors with user-visible messages; do not swallow failures silently.
+- UI must be responsive and accessible (labels, focus, keyboard, alt text, status not by color alone).
+- Prefer reusable components over duplicated markup.
+- Add tests for commerce rules: unique originals, pagination, filters, checkout pricing, ordering.

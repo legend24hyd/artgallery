@@ -1,0 +1,12 @@
+---
+description: Secure Supabase usage
+globs: **/supabase/**/*.{ts,tsx},lib/supabase/**/*.ts,app/**/*.ts
+---
+
+# Supabase security
+
+- Browser clients use the anon key only.
+- Service-role client lives in `lib/supabase/admin.ts` and is imported only from server actions, route handlers, or server components.
+- Assume RLS is enabled. Do not disable RLS to “make it work”.
+- File uploads validate MIME type and size before Storage writes.
+- Enquiries, orders, and contact messages are not publicly readable.
